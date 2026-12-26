@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sofa PC: your computer, from the sofa</title>
+<meta name="description" content="Open your Mac or Windows PC on a phone or another computer, and work with your AI agents on the same live screens.">
+<meta name="theme-color" content="#dce5e7">
+<link rel="canonical" href="https://ahmed-el-halawani.github.io/sofa-pc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sofa PC">
+<meta property="og:description" content="Your computer, from the sofa.">
+<meta property="og:url" content="https://ahmed-el-halawani.github.io/sofa-pc/">
+<meta property="og:image" content="https://ahmed-el-halawani.github.io/sofa-pc/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-128.png">
+<link rel="preload" href="assets/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="30" height="30">Sofa PC</a>
+  <nav aria-label="Main">
+    <a href="#agents">Agents</a>
+    <a href="#start">Set up</a>
+    <a class="pill" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Your computer, from the sofa.</h1>
+    <p>Open your Mac or Windows PC on a phone or another computer, and work with your AI agents on the same live screens.</p>
+    <div class="actions">
+      <a class="button" href="#download">Download</a>
+      <a class="quiet" href="#film">Watch the film</a>
+    </div>
+  </div>
+
+  <div class="sofa" data-group>
+    <div class="cushions">
+      <img class="empty" src="assets/sofa-empty.webp" alt="" width="1600" height="800">
+      <img class="full" src="assets/sofa-1600.webp" srcset="assets/sofa-1600.webp 1600w, assets/sofa-2400.webp 2400w" sizes="(min-width:1500px) 1500px, 110vw" alt="" width="1600" height="800">
+    </div>
+    <div class="screen win s-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/mac-chess.jpg" src="assets/mac-chess.mp4" aria-label="Sofa PC on a Mac, showing a game of chess on another Mac"></video></div>
+    <div class="screen phone s-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-agent.jpg" src="assets/phone-agent.mp4" aria-label="Sofa PC on a phone, showing an Android app"></video></div>
+    <div class="screen win s-term"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/term-agent.jpg" src="assets/term-agent.mp4" aria-label="Sofa PC showing a terminal"></video></div>
+  </div>
+
+  <div class="chair" data-group>
+    <img src="assets/chair.webp" alt="" width="1100" height="1173" loading="lazy">
+    <div class="screen phone c-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-agent.jpg" src="assets/phone-agent.mp4" aria-label="Sofa PC on a phone, showing an Android app"></video></div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <h2 class="sr">The film</h2>
+  <div class="film-frame">
+    <video id="film-video" preload="none" playsinline poster="assets/film-poster.jpg" src="assets/sofa-pc-film.mp4" aria-label="Sofa PC film, 38 seconds. Music, no speech. All words are on the screen."></video>
+    <button id="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Play the film</span><small>38 seconds, with music</small></button>
+  </div>
+</section>
+
+<section class="turn wide">
+  <div class="lead">
+    <h2>Turn the board on your phone. It turns on your Mac.</h2>
+    <p>Tap to click, drag to scroll, pinch to zoom. Share one window or the entire screen, with sound, copy and paste, and the menus of a Mac app within reach of your thumb.</p>
+  </div>
+  <div class="pair" data-group data-sync>
+    <div class="win p-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/mac-turn.jpg" src="assets/mac-turn.mp4" aria-label="The chess board turning on the Mac"></video></div>
+    <div class="phone p-phone" id="board" role="slider" tabindex="0" aria-label="Turn the board" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <video data-loop muted playsinline preload="none" poster="assets/phone-turn.jpg" src="assets/phone-turn.mp4" aria-hidden="true"></video><i class="finger"></i>
+    </div>
+  </div>
+  <div class="under"><p>Go on, drag the board on this phone. It is a recording of Sofa PC that follows your finger.</p></div>
+</section>
+
+<div class="dusk" aria-hidden="true"></div>
+
+<div class="evening">
+<section class="agents wide" id="agents">
+  <div class="lead">
+    <h2>Your agent changes the code. You see it land. Then you take over.</h2>
+    <p>Terminals and Android emulators run on your computer. You and your agents join the same ones, live, and nobody is locked out while the other works.</p>
+  </div>
+  <div class="pair flip" data-group data-sync>
+    <div class="win p-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/term-agent.jpg" src="assets/term-agent.mp4" aria-label="A terminal where an agent changes the colour of an app from green to blue"></video></div>
+    <div class="phone p-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-agent.jpg" src="assets/phone-agent.mp4" aria-label="The app turns blue on the phone, then a person taps three plants to water them"></video></div>
+  </div>
+  <div class="under"><p>Recorded in Sofa PC with a demo app.</p></div>
+</section>
+
+<section class="log wide">
+  <div class="crop bell"><img src="assets/bell.webp" alt="The notifications list in Sofa PC. It names who did what: Claude Code ran git diff, the iPhone client controlled the screen." width="1800" height="1125" loading="lazy"></div>
+  <div>
+    <h2>You always know who did what.</h2>
+    <p>The bell keeps a list: each command an agent ran, each device that watched or took control, and when.</p>
+    <p>Claude Code, Codex and VS Code connect with one press in the Agents tab. Any other agent that speaks MCP over HTTP can join with copied settings.</p>
+  </div>
+</section>
+
+<section class="keys" data-group>
+  <h2>A whole keyboard for two thumbs.</h2>
+  <p>Hold the phone sideways and the keys split to both sides, with your work in between. Esc, Ctrl, arrows and shortcuts included.</p>
+  <div class="phone land"><video data-loop muted playsinline preload="none" poster="assets/phone-type.jpg" src="assets/phone-type.mp4" aria-label="Typing git status in a terminal with the split keyboard"></video></div>
+</section>
+
+<section class="modes wide">
+  <div>
+    <h2>For work, for games, or for weak Wi‑Fi.</h2>
+    <p>Normal keeps data use low. Gaming asks for the best picture all the time, up to 120 pictures a second where both screens can. Adaptive starts there and eases off while the connection is weak.</p>
+    <p>A game controller works too, as keyboard and mouse.</p>
+  </div>
+  <div class="crop gauge"><img src="assets/modes.webp" alt="The picture modes in Sofa PC: Normal, Adaptive, Gaming, Custom, and a switch for sound." width="1800" height="1125" loading="lazy"></div>
+</section>
+</div>
+
+<div class="dawn" aria-hidden="true"></div>
+
+<section class="start wide" id="start">
+  <h2>Get comfortable.</h2>
+  <ol>
+    <li><h3>Put the Host on your computer</h3><p>Sofa PC Host sits in the menu bar on a Mac, or near the clock on Windows, and decides who gets in. On a Mac, allow Screen Recording and Accessibility when it asks.</p></li>
+    <li><h3>Join the same network</h3><p>Install <a href="https://tailscale.com/download">Tailscale</a> or <a href="https://www.zerotier.com/download/">ZeroTier</a> on both devices, and it works from anywhere. On a home network you trust, you can turn on the local network in the Host instead.</p></li>
+    <li><h3>Open Sofa PC and sit down</h3><p>Create an account and sign in on both, and your computers appear by themselves. Or press Show code on the Host and scan it with your phone.</p></li>
+  </ol>
+</section>
+
+<section class="download wide" id="download">
+  <h2>Two apps. One for each end of the sofa.</h2>
+  <div class="ends">
+    <div>
+      <h3>Sofa PC Host</h3>
+      <p>For the computer you want to reach.</p>
+      <ul class="files">
+        <li data-os="mac"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Host-Mac.zip"><b>Mac</b><span>macOS 14.2 or later, Apple silicon</span><em>9.3 MB</em></a></li>
+        <li data-os="windows"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Host-Windows.exe"><b>Windows</b><span>Windows 11</span><em>6.4 MB</em></a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sofa PC</h3>
+      <p>For the device in your hands.</p>
+      <ul class="files">
+        <li data-os="android"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Android.apk"><b>Android</b><span>Phones and tablets</span><em>25.1 MB</em></a></li>
+        <li data-os="mac"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Mac.zip"><b>Mac</b><span>Apple silicon</span><em>5.2 MB</em></a></li>
+        <li data-os="windows"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Windows.exe"><b>Windows</b><span>Windows 11</span><em>3.7 MB</em></a></li>
+        <li data-os="ios" class="off"><div><b>iPhone</b><span>With invited testers for now, no download yet</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3>These are test builds</h3>
+    <p>They are not signed for a store yet, so your computer will ask before it opens them.</p>
+    <details data-os="mac"><summary>First time on a Mac</summary><p>Unzip the app, move it to Applications and open it. macOS will stop it. Open System Settings, then Privacy &amp; Security, scroll down and press Open Anyway. A newer build has to be allowed again, including Screen Recording and Accessibility for the Host.</p></details>
+    <details data-os="windows"><summary>First time on Windows</summary><p>Windows shows a blue warning. Press More info, then Run anyway. On a Windows host, Android emulators and app builds have not been tested yet.</p></details>
+    <details data-os="android"><summary>First time on Android</summary><p>Open the file and allow your browser to install apps. If an older Sofa PC is there, remove it first, because a test build does not install over another one.</p></details>
+  </div>
+</section>
+
+<section class="safe wide">
+  <h2>Your computer. Your guest list.</h2>
+  <div>
+    <p>A connected device or agent has full control of the computer, just as if it sat at the desk. So the link and the code are keys: give them only to devices and agents you trust.</p>
+    <p>The Host listens only on the addresses you tick, never on every network at once. Traffic is not encrypted by Sofa PC itself, so use it inside Tailscale or ZeroTier, which do.</p>
+    <p>Pause access cuts everyone off at once. Your terminals and emulators keep running.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="assets/sofa-empty.webp" alt="" width="1600" height="800" loading="lazy">
+  <div><p>Saved you a seat.</p><a href="#download">Download Sofa PC</a><a href="https://github.com/ahmed-el-halawani/sofa-pc/issues">Report a problem</a></div>
+</footer>
+</body>
+</html>
