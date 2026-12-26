@@ -19,12 +19,22 @@ const groups = [...document.querySelectorAll("[data-group]")].map((el) => {
 
   const b = document.createElement("button");
   b.type = "button"; b.className = "motion";
-  g.label = () => { b.textContent = g.held ? "Play the recording" : "Pause the recording"; };
+  g.label = () => {
+    const t = g.held ? "Play the recording" : "Pause the recording";
+    if (!b.classList.contains("hero-motion")) { b.textContent = t; return; }
+    b.setAttribute("aria-label", t);
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${g.held ? "M8 5v14l11-7z" : "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"}"/></svg>`;
+  };
   b.addEventListener("click", () => { g.held = !g.held; g.label(); g.update(); });
   g.label();
   const under = el.nextElementSibling;
   if (under?.classList.contains("under")) under.append(b);
   else if (el.classList.contains("keys")) el.append(b);
+  else if (!calm) { // the hero plays once; its button goes when that is over
+    b.classList.add("hero-motion"); g.label(); el.after(b);
+    let left = vids.length;
+    vids.forEach((v) => v.addEventListener("ended", () => { if (!--left) b.remove(); }));
+  }
   new IntersectionObserver(([e]) => { g.seen = e.isIntersecting; g.update(); }, { threshold: 0.15 }).observe(el);
   return g;
 });
