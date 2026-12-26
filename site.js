@@ -83,34 +83,38 @@ board.addEventListener("keydown", (e) => {
 // Scroll scenes. Each [data-p] element gets --p, from 0 to 1, and the style sheet does the rest.
 // Without this script, or with reduced motion, --p keeps its resting value from the style sheet.
 const clamp = (v) => Math.min(1, Math.max(0, v));
-const apps = document.getElementById("apps"), clip = document.getElementById("apps-video"), steps = [...apps.querySelectorAll("button")];
-const STOPS = [0.2, 3.2, 10.2]; // when Chrome, Xcode and the simulator are in view in the recording
-let goal = null, warm = false;
-const seek = () => { if (goal === null || clip.seeking || clip.readyState < 1) return; const t = goal; goal = null; if (Math.abs(t - clip.currentTime) > 0.02) clip.currentTime = t; };
-const mark = (n) => steps.forEach((b, i) => { i === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
-const load = () => { if (warm) return; warm = true; clip.preload = "auto"; clip.load(); clip.play().then(() => { clip.pause(); seek(); }).catch(() => {}); };
-clip.addEventListener("seeked", seek); clip.addEventListener("loadedmetadata", seek);
-const OPENS = [0, 1.6, 4.9];
-const showApps = (t) => { goal = t; seek(); mark(OPENS.filter((o) => t >= o).length - 1); };
-const span = () => apps.offsetHeight - innerHeight;
-steps.forEach((b, i) => b.addEventListener("click", () => {
-  if (calm) { load(); showApps(STOPS[i]); return; }
-  scrollTo({ top: apps.offsetTop + span() * (0.06 + 0.88 * STOPS[i] / STOPS[2]), behavior: "smooth" });
-}));
-mark(0);
+
+// The apps: three buttons, one recording. Each button shows its own part and stops there.
+const clip = document.getElementById("apps-video"), steps = [...document.querySelectorAll(".steps button")];
+const PARTS = [[0, 1], [1.75, 3.6], [4.75, 10.25]]; // Chrome, Xcode, the simulator
+let part = 0;
+const pick = async (n) => {
+  part = n; steps.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+  const at = PARTS[n][calm ? 1 : 0];
+  if (clip.readyState < 1) { clip.preload = "auto"; clip.load(); await new Promise((r) => clip.addEventListener("loadedmetadata", r, { once: true })); }
+  if (part !== n) return;
+  clip.pause();
+  if (!calm) clip.animate([{ opacity: 0.25, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" });
+  clip.currentTime = at;
+  if (!calm) clip.play().catch(() => {});
+};
+const stop = () => { if (!clip.paused && clip.currentTime >= PARTS[part][1]) clip.pause(); };
+clip.addEventListener("timeupdate", stop);
+steps.forEach((b, i) => { b.setAttribute("aria-pressed", i === 0); b.addEventListener("click", () => pick(i)); });
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); if (clip.readyState < 1) { clip.preload = "auto"; clip.load(); } } }, { rootMargin: "600px" }).observe(clip);
 if (!calm) {
   document.documentElement.classList.add("moves");
   const rate = {
     leave: (r) => -r.top / r.height,
-    enter: (r, h) => (h - r.top) / Math.min(h * 0.95, h * 0.5 + r.height * 0.5),
+    enter: (r, h) => (h - r.top) / Math.min(h * 0.92, h * 0.5 + r.height * 0.5), // done when the part fills the screen
     pin: (r, h) => -r.top / (r.height - h),
     read: (r, h) => (h * 0.82 - r.top) / (h * 0.55),
   };
-  const scenes = [...document.querySelectorAll("[data-p]")].map((el) => ({ el, of: rate[el.dataset.p], now: null }));
+  const scenes = [...document.querySelectorAll("[data-p]")].map((el) => ({ el, by: el.dataset.p === "enter" ? el.closest("section, footer") : el, of: rate[el.dataset.p], now: null }));
   let busy = false;
   const step = () => {
     let more = false; const h = innerHeight;
-    const rects = scenes.map((s) => s.el.getBoundingClientRect());
+    const rects = scenes.map((s) => s.by.getBoundingClientRect());
     scenes.forEach((s, i) => {
       const r = rects[i], p = clamp(s.of(r, h));
       if (s.now === p) return;
@@ -118,7 +122,6 @@ if (!calm) {
       s.now = s.now === null || !near || Math.abs(p - s.now) < 0.0008 ? p : s.now + (p - s.now) * 0.2; // a little weight
       if (s.now !== p) more = true;
       s.el.style.setProperty("--p", s.now.toFixed(4));
-      if (s.el === apps) { if (r.top < 1.5 * h && r.bottom > 0) load(); showApps(clamp((s.now - 0.06) / 0.88) * STOPS[2]); }
     });
     if (more) requestAnimationFrame(step); else busy = false;
   };

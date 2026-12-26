@@ -16,8 +16,8 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-128.png">
 <link rel="preload" href="assets/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?3">
-<script src="site.js?4" defer></script>
+<link rel="stylesheet" href="site.css?8">
+<script src="site.js?6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,18 +44,15 @@
   </div>
 
   <div class="sofa" data-group>
-    <div class="cushions">
-      <img class="empty" src="assets/sofa-empty.webp" alt="" width="1600" height="800">
-      <img class="full" src="assets/sofa-1600.webp" srcset="assets/sofa-1600.webp 1600w, assets/sofa-2400.webp 2400w" sizes="(min-width:1500px) 1500px, 110vw" alt="" width="1600" height="800">
-    </div>
-    <div class="screen win s-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/mac-apps.jpg" src="assets/mac-apps.mp4" aria-label="Sofa PC on a Mac, opening Chrome, Xcode and an iPhone simulator of another Mac one after the other"></video></div>
-    <div class="screen phone s-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-android.jpg" src="assets/phone-android.mp4" aria-label="Sofa PC on an iPhone, showing the home screen of an Android emulator that runs on the computer"></video></div>
-    <div class="screen win s-term"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/claude-mac.jpg" src="assets/claude-mac.mp4" aria-label="Claude Code working in a terminal inside Sofa PC"></video></div>
+    <div class="cushions"><img src="assets/sofa-devices-1600.webp" srcset="assets/sofa-devices-1600.webp 1600w, assets/sofa-devices-2400.webp 2400w" sizes="(min-width:1500px) 1500px, 110vw" alt="A laptop, an iPhone and an iPad on a yellow sofa" width="1600" height="800"></div>
+    <div class="glass s-mac"><video data-loop muted playsinline preload="none" poster="assets/sofa-laptop.jpg" src="assets/sofa-laptop.mp4" aria-label="Sofa PC on a laptop, opening Chrome, Xcode and an iPhone simulator of another Mac one after the other"></video></div>
+    <div class="glass s-phone"><video data-loop muted playsinline preload="none" poster="assets/sofa-iphone.jpg" src="assets/sofa-iphone.mp4" aria-label="Sofa PC on an iPhone, showing the home screen of an Android emulator that runs on the computer"></video></div>
+    <div class="glass s-pad"><video data-loop muted playsinline preload="none" poster="assets/sofa-ipad.jpg" src="assets/sofa-ipad.mp4" aria-label="Claude Code working in a terminal inside Sofa PC, on an iPad"></video></div>
   </div>
 
   <div class="chair" data-group>
-    <img src="assets/chair.webp" alt="" width="1100" height="1173" loading="lazy">
-    <div class="screen phone c-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-android.jpg" src="assets/phone-android.mp4" aria-label="Sofa PC on an iPhone, showing the home screen of an Android emulator that runs on the computer"></video></div>
+    <img src="assets/chair-phone.webp" alt="An iPhone on a yellow armchair" width="1100" height="1173" loading="lazy">
+    <div class="glass c-phone"><video data-loop muted playsinline preload="none" poster="assets/sofa-iphone.jpg" src="assets/sofa-iphone.mp4" aria-label="Sofa PC on an iPhone, showing the home screen of an Android emulator that runs on the computer"></video></div>
   </div>
 </section>
 
@@ -67,7 +64,7 @@
   </div>
 </section>
 
-<section class="apps" id="apps" data-p="pin">
+<section class="apps" id="apps" data-p="enter">
   <div class="stick">
     <div class="apps-copy">
       <h2>Tap an app. It opens in front of you.</h2>
@@ -83,7 +80,7 @@
       <h2>An Android phone, inside your iPhone.</h2>
       <p>The emulator runs on your computer. Sofa PC brings all of it to the phone in your hand: the home screen, the apps and the back button.</p>
     </div>
-    <div class="phone emu-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-android.jpg" src="assets/phone-android.mp4" aria-label="An Android home screen inside Sofa PC on an iPhone. A person opens an app, uses it, goes home, and opens the list where the emulator is chosen."></video></div>
+    <div class="phone emu-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-android-2.jpg" src="assets/phone-android-2.mp4" aria-label="An Android home screen inside Sofa PC on an iPhone. A person opens an app, uses it, goes home, and opens the list where the emulator is chosen."></video></div>
   </div>
 </section>
 
@@ -174,10 +171,14 @@
       </ul>
     </div>
   </div>
+</section>
 
-  <div class="notes">
-    <h3>These are test builds</h3>
+<section class="notes wide">
+  <div>
+    <h2>These are test builds.</h2>
     <p>They are not signed for a store yet, so your computer will ask before it opens them.</p>
+  </div>
+  <div>
     <details data-os="mac"><summary>First time on a Mac</summary><p>Unzip the app, move it to Applications and open it. macOS will stop it. Open System Settings, then Privacy &amp; Security, scroll down and press Open Anyway. A newer build has to be allowed again, including Screen Recording and Accessibility for the Host.</p></details>
     <details data-os="windows"><summary>First time on Windows</summary><p>Windows shows a blue warning. Press More info, then Run anyway. On a Windows host, Android emulators and app builds have not been tested yet.</p></details>
     <details data-os="android"><summary>First time on Android</summary><p>Open the file and allow your browser to install apps. If an older Sofa PC is there, remove it first, because a test build does not install over another one.</p></details>
