@@ -70,7 +70,7 @@ img,video{display:block;max-width:100%}
 #film-play svg{width:clamp(48px,5vw,76px);fill:var(--ink);background:#fff;border-radius:50%;padding:1%;transition:scale .25s;min-width:48px}
 #film-play:hover svg{scale:1.08}
 #film-play span{font:600 clamp(20px,2.2vw,34px)/1.1 "Funnel Display";align-self:flex-end;padding-bottom:clamp(12px,1.3vw,20px)}
-#film-play small{font-size:clamp(14px,1.1vw,17px);margin-left:auto;padding-bottom:clamp(12px,1.3vw,20px)}
+#film-play small{font-size:clamp(14px,1.1vw,17px);padding-bottom:clamp(12px,1.3vw,20px)}
 #film-play:focus-visible{outline-offset:-6px;border-radius:inherit}
 #film-play[hidden]{display:none}
 
