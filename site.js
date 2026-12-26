@@ -6,7 +6,7 @@ const groups = [...document.querySelectorAll("[data-group]")].map((el) => {
   const vids = [...el.querySelectorAll("[data-loop]")];
   const g = { el, vids, seen: false, held: calm, sync: "sync" in el.dataset };
   const play = () => vids.forEach((v) => v.play().catch(() => {}));
-  g.update = () => (g.seen && !g.held && !g.dragging ? play() : vids.forEach((v) => v.pause()));
+  g.update = () => (g.seen && !g.held && !g.dragging && !g.rest ? play() : vids.forEach((v) => v.pause()));
   if (g.sync) {
     const lead = vids[0];
     const again = () => { vids.forEach((v) => { v.currentTime = 0; }); g.update(); };
@@ -123,6 +123,10 @@ if (!calm) {
     if (more) requestAnimationFrame(step); else busy = false;
   };
   const wake = () => { if (!busy) { busy = true; requestAnimationFrame(step); } };
+  // Three recordings and a moving sofa are a lot at once: the recordings rest while the page moves.
+  const seats = groups.filter((g) => g.el.matches(".sofa, .chair")); let still;
+  const rest = (on) => seats.forEach((g) => { if (g.seen && g.rest !== on) { g.rest = on; g.update(); } else g.rest = on; });
+  addEventListener("scroll", () => { rest(true); clearTimeout(still); still = setTimeout(rest, 160, false); }, { passive: true });
   addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake); addEventListener("load", wake); wake();
 }
 
