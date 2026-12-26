@@ -16,8 +16,8 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-128.png">
 <link rel="preload" href="assets/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?2">
-<script src="site.js?2" defer></script>
+<link rel="stylesheet" href="site.css?3">
+<script src="site.js?3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
 
 <main id="main">
 
-<section class="hero" id="top">
+<section class="hero" id="top" data-p="leave">
   <div class="hero-copy">
     <h1>Your computer, from the sofa.</h1>
     <p>Open your Mac or Windows PC on a phone or another computer, and work with your AI agents on the same live screens.</p>
@@ -48,22 +48,42 @@
       <img class="empty" src="assets/sofa-empty.webp" alt="" width="1600" height="800">
       <img class="full" src="assets/sofa-1600.webp" srcset="assets/sofa-1600.webp 1600w, assets/sofa-2400.webp 2400w" sizes="(min-width:1500px) 1500px, 110vw" alt="" width="1600" height="800">
     </div>
-    <div class="screen win s-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/mac-chess.jpg" src="assets/mac-chess.mp4" aria-label="Sofa PC on a Mac, showing a game of chess on another Mac"></video></div>
-    <div class="screen phone s-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-agent.jpg" src="assets/phone-agent.mp4" aria-label="Sofa PC on a phone, showing an Android app"></video></div>
-    <div class="screen win s-term"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/term-agent.jpg" src="assets/term-agent.mp4" aria-label="Sofa PC showing a terminal"></video></div>
+    <div class="screen win s-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/mac-apps.jpg" src="assets/mac-apps.mp4" aria-label="Sofa PC on a Mac, opening Chrome, Xcode and an iPhone simulator of another Mac one after the other"></video></div>
+    <div class="screen phone s-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-android.jpg" src="assets/phone-android.mp4" aria-label="Sofa PC on an iPhone, showing the home screen of an Android emulator that runs on the computer"></video></div>
+    <div class="screen win s-term"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/claude-mac.jpg" src="assets/claude-mac.mp4" aria-label="Claude Code working in a terminal inside Sofa PC"></video></div>
   </div>
 
   <div class="chair" data-group>
     <img src="assets/chair.webp" alt="" width="1100" height="1173" loading="lazy">
-    <div class="screen phone c-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-agent.jpg" src="assets/phone-agent.mp4" aria-label="Sofa PC on a phone, showing an Android app"></video></div>
+    <div class="screen phone c-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-android.jpg" src="assets/phone-android.mp4" aria-label="Sofa PC on an iPhone, showing the home screen of an Android emulator that runs on the computer"></video></div>
   </div>
 </section>
 
-<section class="film" id="film">
+<section class="film" id="film" data-p="enter">
   <h2 class="sr">The film</h2>
   <div class="film-frame">
-    <video id="film-video" preload="none" playsinline poster="assets/film-poster.jpg" src="assets/sofa-pc-film.mp4" aria-label="Sofa PC film, 38 seconds. Music, no speech. All words are on the screen."></video>
-    <button id="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Play the film</span><small>38 seconds, with music</small></button>
+    <video id="film-video" preload="none" playsinline poster="assets/film-poster-2.jpg" src="assets/sofa-pc-film-2.mp4" aria-label="Sofa PC film, 42 seconds. Music, no speech. All words are on the screen."></video>
+    <button id="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Play the film</span><small>42 seconds, with music</small></button>
+  </div>
+</section>
+
+<section class="apps" id="apps" data-p="pin">
+  <div class="stick">
+    <div class="apps-copy">
+      <h2>Tap an app. It opens in front of you.</h2>
+      <div class="steps" role="group" aria-label="Show an app"><button type="button">Chrome</button><button type="button">Xcode</button><button type="button">Simulator</button></div>
+    </div>
+    <div class="win apps-win"><i class="bar"></i><video id="apps-video" muted playsinline preload="none" poster="assets/mac-apps.jpg" src="assets/apps-scroll.mp4" aria-label="Sofa PC opening Chrome, then Xcode, then an iPhone simulator, from the list at the left"></video></div>
+  </div>
+</section>
+
+<section class="emu" data-p="pin">
+  <div class="stick" data-group>
+    <div class="emu-copy">
+      <h2>An Android phone, inside your iPhone.</h2>
+      <p>The emulator runs on your computer. Sofa PC brings all of it to the phone in your hand: the home screen, the apps and the back button.</p>
+    </div>
+    <div class="phone emu-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-android.jpg" src="assets/phone-android.mp4" aria-label="An Android home screen inside Sofa PC on an iPhone. A person opens an app, uses it, goes home, and opens the list where the emulator is chosen."></video></div>
   </div>
 </section>
 
@@ -72,7 +92,7 @@
     <h2>Turn the board on your phone. It turns on your Mac.</h2>
     <p>Tap to click, drag to scroll, pinch to zoom. Share one window or the entire screen, with sound, copy and paste, and the menus of a Mac app within reach of your thumb.</p>
   </div>
-  <div class="pair" data-group data-sync>
+  <div class="pair" data-p="enter" data-group data-sync>
     <div class="win p-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/mac-turn.jpg" src="assets/mac-turn.mp4" aria-label="The chess board turning on the Mac"></video></div>
     <div class="phone p-phone" id="board" role="slider" tabindex="0" aria-label="Turn the board" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <video data-loop muted playsinline preload="none" poster="assets/phone-turn.jpg" src="assets/phone-turn.mp4" aria-hidden="true"></video><i class="finger"></i>
@@ -85,19 +105,19 @@
 
 <div class="evening">
 <section class="agents wide" id="agents">
-  <div class="lead">
-    <h2>Your agent changes the code. You see it land. Then you take over.</h2>
+  <div class="lead" data-p="read">
+    <h2 class="lines"><span>Your agent changes the code.</span> <span>You see it land.</span> <span>Then you take over.</span></h2>
     <p>Terminals and Android emulators run on your computer. You and your agents join the same ones, live, and nobody is locked out while the other works.</p>
   </div>
-  <div class="pair flip" data-group data-sync>
-    <div class="win p-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/term-agent.jpg" src="assets/term-agent.mp4" aria-label="A terminal where an agent changes the colour of an app from green to blue"></video></div>
-    <div class="phone p-phone"><video data-loop muted playsinline preload="none" poster="assets/phone-agent.jpg" src="assets/phone-agent.mp4" aria-label="The app turns blue on the phone, then a person taps three plants to water them"></video></div>
+  <div class="pair flip" data-p="enter" data-group data-sync>
+    <div class="win p-mac"><i class="bar"></i><video data-loop muted playsinline preload="none" poster="assets/claude-mac.jpg" src="assets/claude-mac.mp4" aria-label="Claude Code in a terminal inside Sofa PC. It is asked to make the accent color blue, and it changes the code."></video></div>
+    <div class="phone p-phone"><video data-loop muted playsinline preload="none" poster="assets/claude-phone.jpg" src="assets/claude-phone.mp4" aria-label="The app turns blue on the phone, then a person taps three plants to water them"></video></div>
   </div>
-  <div class="under"><p>Recorded in Sofa PC with a demo app.</p></div>
+  <div class="under"><p>The real Claude Code, recorded in Sofa PC with a demo app. The waiting is shortened.</p></div>
 </section>
 
 <section class="log wide">
-  <div class="crop bell"><img src="assets/bell.webp" alt="The notifications list in Sofa PC. It names who did what: Claude Code ran git diff, the iPhone client controlled the screen." width="1800" height="1125" loading="lazy"></div>
+  <div class="crop bell" data-p="enter"><img src="assets/bell.webp" alt="The notifications list in Sofa PC. It names who did what: Claude Code ran git diff, the iPhone client controlled the screen." width="1800" height="1125" loading="lazy"></div>
   <div>
     <h2>You always know who did what.</h2>
     <p>The bell keeps a list: each command an agent ran, each device that watched or took control, and when.</p>
@@ -108,7 +128,7 @@
 <section class="keys" data-group>
   <h2>A whole keyboard for two thumbs.</h2>
   <p>Hold the phone sideways and the keys split to both sides, with your work in between. Esc, Ctrl, arrows and shortcuts included.</p>
-  <div class="phone land"><video data-loop muted playsinline preload="none" poster="assets/phone-type.jpg" src="assets/phone-type.mp4" aria-label="Typing git status in a terminal with the split keyboard"></video></div>
+  <div class="tilt" data-p="enter"><div class="phone land"><video data-loop muted playsinline preload="none" poster="assets/phone-type.jpg" src="assets/phone-type.mp4" aria-label="Typing git status in a terminal with the split keyboard"></video></div></div>
 </section>
 
 <section class="modes wide">
@@ -117,7 +137,7 @@
     <p>Normal keeps data use low. Gaming asks for the best picture all the time, up to 120 pictures a second where both screens can. Adaptive starts there and eases off while the connection is weak.</p>
     <p>A game controller works too, as keyboard and mouse.</p>
   </div>
-  <div class="crop gauge"><img src="assets/modes.webp" alt="The picture modes in Sofa PC: Normal, Adaptive, Gaming, Custom, and a switch for sound." width="1800" height="1125" loading="lazy"></div>
+  <div class="crop gauge" data-p="enter"><img src="assets/modes.webp" alt="The picture modes in Sofa PC: Normal, Adaptive, Gaming, Custom, and a switch for sound." width="1800" height="1125" loading="lazy"></div>
 </section>
 </div>
 
@@ -175,7 +195,7 @@
 
 </main>
 
-<footer>
+<footer data-p="enter">
   <img src="assets/sofa-empty.webp" alt="" width="1600" height="800" loading="lazy">
   <div><p>Saved you a seat.</p><a href="#download">Download Sofa PC</a><a href="https://github.com/ahmed-el-halawani/sofa-pc/issues">Report a problem</a></div>
 </footer>

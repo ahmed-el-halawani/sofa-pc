@@ -5,7 +5,7 @@ const film = document.getElementById("film-video");
 const groups = [...document.querySelectorAll("[data-group]")].map((el) => {
   const vids = [...el.querySelectorAll("[data-loop]")];
   const g = { el, vids, seen: false, held: calm, sync: "sync" in el.dataset };
-  const play = () => vids.forEach((v) => { if (!v.dataset.done) v.play().catch(() => {}); });
+  const play = () => vids.forEach((v) => v.play().catch(() => {}));
   g.update = () => (g.seen && !g.held && !g.dragging ? play() : vids.forEach((v) => v.pause()));
   if (g.sync) {
     const lead = vids[0];
@@ -30,20 +30,11 @@ const groups = [...document.querySelectorAll("[data-group]")].map((el) => {
   const under = el.nextElementSibling;
   if (under?.classList.contains("under")) under.append(b);
   else if (el.classList.contains("keys")) el.append(b);
-  else if (!calm) { // the hero plays once; its button goes when that is over
-    b.classList.add("hero-motion"); g.label(); el.after(b);
-    let left = vids.length;
-    vids.forEach((v) => v.addEventListener("ended", () => { if (!--left) b.remove(); }));
-  }
+  else if (el.classList.contains("stick")) el.querySelector(".emu-copy").append(b);
+  else { b.classList.add("hero-motion"); g.label(); el.after(b); }
   new IntersectionObserver(([e]) => { g.seen = e.isIntersecting; g.update(); }, { threshold: 0.15 }).observe(el);
   return g;
 });
-
-// Hero: the sofa settles, plays a while, then rests, so nothing moves for ever next to the text.
-groups.filter((g) => g.el.matches(".sofa, .chair")).forEach((g) => g.vids.forEach((v) => {
-  v.loop = false;
-  v.addEventListener("ended", () => { v.dataset.done = 1; });
-}));
 
 // The board follows a finger: x on the phone picks the moment in both recordings.
 const board = document.getElementById("board"), turn = groups.find((g) => g.el.contains(board)), finger = board.querySelector(".finger");
@@ -88,6 +79,52 @@ board.addEventListener("keydown", (e) => {
   }
   requestAnimationFrame(dot);
 })();
+
+// Scroll scenes. Each [data-p] element gets --p, from 0 to 1, and the style sheet does the rest.
+// Without this script, or with reduced motion, --p keeps its resting value from the style sheet.
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const apps = document.getElementById("apps"), clip = document.getElementById("apps-video"), steps = [...apps.querySelectorAll("button")];
+const STOPS = [0.2, 3.2, 10.2]; // when Chrome, Xcode and the simulator are in view in the recording
+let goal = null, warm = false;
+const seek = () => { if (goal === null || clip.seeking || clip.readyState < 1) return; const t = goal; goal = null; if (Math.abs(t - clip.currentTime) > 0.02) clip.currentTime = t; };
+const mark = (n) => steps.forEach((b, i) => { i === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
+const load = () => { if (warm) return; warm = true; clip.preload = "auto"; clip.load(); clip.play().then(() => { clip.pause(); seek(); }).catch(() => {}); };
+clip.addEventListener("seeked", seek); clip.addEventListener("loadedmetadata", seek);
+const OPENS = [0, 1.6, 4.9];
+const showApps = (t) => { goal = t; seek(); mark(OPENS.filter((o) => t >= o).length - 1); };
+const span = () => apps.offsetHeight - innerHeight;
+steps.forEach((b, i) => b.addEventListener("click", () => {
+  if (calm) { load(); showApps(STOPS[i]); return; }
+  scrollTo({ top: apps.offsetTop + span() * (0.06 + 0.88 * STOPS[i] / STOPS[2]), behavior: "smooth" });
+}));
+mark(0);
+if (!calm) {
+  document.documentElement.classList.add("moves");
+  const rate = {
+    leave: (r) => -r.top / r.height,
+    enter: (r, h) => (h - r.top) / Math.min(h * 0.95, h * 0.5 + r.height * 0.5),
+    pin: (r, h) => -r.top / (r.height - h),
+    read: (r, h) => (h * 0.82 - r.top) / (h * 0.55),
+  };
+  const scenes = [...document.querySelectorAll("[data-p]")].map((el) => ({ el, of: rate[el.dataset.p], now: null }));
+  let busy = false;
+  const step = () => {
+    let more = false; const h = innerHeight;
+    const rects = scenes.map((s) => s.el.getBoundingClientRect());
+    scenes.forEach((s, i) => {
+      const r = rects[i], p = clamp(s.of(r, h));
+      if (s.now === p) return;
+      const near = r.bottom > -h && r.top < 2 * h;
+      s.now = s.now === null || !near || Math.abs(p - s.now) < 0.0008 ? p : s.now + (p - s.now) * 0.2; // a little weight
+      if (s.now !== p) more = true;
+      s.el.style.setProperty("--p", s.now.toFixed(4));
+      if (s.el === apps) { if (r.top < 1.5 * h && r.bottom > 0) load(); showApps(clamp((s.now - 0.06) / 0.88) * STOPS[2]); }
+    });
+    if (more) requestAnimationFrame(step); else busy = false;
+  };
+  const wake = () => { if (!busy) { busy = true; requestAnimationFrame(step); } };
+  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake); addEventListener("load", wake); wake();
+}
 
 // Film
 const go = document.getElementById("film-play");
