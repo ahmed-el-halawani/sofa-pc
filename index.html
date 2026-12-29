@@ -143,30 +143,28 @@
 <section class="start wide" id="start">
   <h2>Get comfortable.</h2>
   <ol>
-    <li><h3>Put the Host on your computer</h3><p>Sofa PC Host sits in the menu bar on a Mac, or near the clock on Windows, and decides who gets in. On a Mac, allow Screen Recording and Accessibility when it asks.</p></li>
-    <li><h3>Join the same network</h3><p>Install <a href="https://tailscale.com/download">Tailscale</a> or <a href="https://www.zerotier.com/download/">ZeroTier</a> on both devices, and it works from anywhere. On a home network you trust, you can turn on the local network in the Host instead.</p></li>
-    <li><h3>Open Sofa PC and sit down</h3><p>Create an account and sign in on both, and your computers appear by themselves. Or press Show code on the Host and scan it with your phone.</p></li>
+    <li><h3>Share your computer</h3><p>Open Sofa PC on it, choose This computer in the settings and press Share this computer. Its icon stays in the menu bar on a Mac, or near the clock on Windows. On a Mac, allow Screen Recording and Accessibility when it asks.</p></li>
+    <li><h3>Join the same network</h3><p>Install <a href="https://tailscale.com/download">Tailscale</a> or <a href="https://www.zerotier.com/download/">ZeroTier</a> on both devices, and it works from anywhere. On a home network you trust, you can tick the local network under This computer instead.</p></li>
+    <li><h3>Open Sofa PC and sit down</h3><p>Install it on your phone or another computer too. Sign in with the same account on both, and your computers appear by themselves. Or press Show code on the computer and scan it with your phone.</p></li>
   </ol>
 </section>
 
 <section class="download wide" id="download">
-  <h2>Two apps. One for each end of the sofa.</h2>
+  <h2>One app. For both ends of the sofa.</h2>
   <div class="ends">
     <div>
-      <h3>Sofa PC Host</h3>
-      <p>For the computer you want to reach.</p>
+      <h3>On your computers</h3>
+      <p>Share this one, or open another.</p>
       <ul class="files">
-        <li data-os="mac"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Host-Mac.zip"><b>Mac</b><span>macOS 14.2 or later, Apple silicon</span><em>12.7 MB</em></a></li>
-        <li data-os="windows"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Host-Windows.exe"><b>Windows</b><span>Windows 11</span><em>8.7 MB</em></a></li>
+        <li data-os="mac"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Mac.zip"><b>Mac</b><span>macOS 14.2 or later, Apple silicon</span><em>6.7 MB</em></a></li>
+        <li data-os="windows"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Windows.exe"><b>Windows</b><span>Windows 11</span><em>4.6 MB</em></a></li>
       </ul>
     </div>
     <div>
-      <h3>Sofa PC</h3>
-      <p>For the device in your hands.</p>
+      <h3>In your hands</h3>
+      <p>Open your computers from the sofa.</p>
       <ul class="files">
         <li data-os="android"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Android.apk"><b>Android</b><span>Phones and tablets</span><em>28.2 MB</em></a></li>
-        <li data-os="mac"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Mac.zip"><b>Mac</b><span>Apple silicon</span><em>6.7 MB</em></a></li>
-        <li data-os="windows"><a href="https://github.com/ahmed-el-halawani/sofa-pc/releases/download/test-build/Sofa-PC-Windows.exe"><b>Windows</b><span>Windows 11</span><em>4.6 MB</em></a></li>
         <li data-os="ios" class="off"><div><b>iPhone</b><span>With invited testers for now, no download yet</span></div></li>
       </ul>
     </div>
@@ -179,8 +177,8 @@
     <p>They are not signed for a store yet, so your computer will ask before it opens them.</p>
   </div>
   <div>
-    <details data-os="mac"><summary>First time on a Mac</summary><p>Unzip the app, move it to Applications and open it. macOS will stop it. Open System Settings, then Privacy &amp; Security, scroll down and press Open Anyway. A newer build has to be allowed again, including Screen Recording and Accessibility for the Host.</p></details>
-    <details data-os="windows"><summary>First time on Windows</summary><p>Windows shows a blue warning. Press More info, then Run anyway. On a Windows host, Android emulators and app builds have not been tested yet.</p></details>
+    <details data-os="mac"><summary>First time on a Mac</summary><p>Unzip the app, move it to Applications and open it. macOS will stop it. Open System Settings, then Privacy &amp; Security, scroll down and press Open Anyway. A newer build has to be allowed again, including Screen Recording and Accessibility if you share the Mac. If you had Sofa PC Host, open This computer in the settings: it goes on with the same devices and keys, and you can delete the old app.</p></details>
+    <details data-os="windows"><summary>First time on Windows</summary><p>Windows shows a blue warning. Press More info, then Run anyway. On a Windows PC that you share, Android emulators and app builds have not been tested yet.</p></details>
     <details data-os="android"><summary>First time on Android</summary><p>Open the file and allow your browser to install apps. If an older Sofa PC is there, remove it first, because a test build does not install over another one.</p></details>
   </div>
 </section>
@@ -189,7 +187,7 @@
   <h2>Your computer. Your guest list.</h2>
   <div>
     <p>A connected device or agent has full control of the computer, just as if it sat at the desk. So the link and the code are keys: give them only to devices and agents you trust.</p>
-    <p>The Host listens only on the addresses you tick, never on every network at once. Traffic is not encrypted by Sofa PC itself, so use it inside Tailscale or ZeroTier, which do.</p>
+    <p>A shared computer listens only on the addresses you tick, never on every network at once. Traffic is not encrypted by Sofa PC itself, so use it inside Tailscale or ZeroTier, which do.</p>
     <p>Pause access cuts everyone off at once. Your terminals and emulators keep running.</p>
   </div>
 </section>
