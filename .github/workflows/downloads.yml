@@ -21,6 +21,13 @@ jobs:
         with: { path: new }
       - uses: actions/checkout@v7
         with: { ref: main, path: site }
+      # Files that are too large for git arrive in parts.
+      - name: Join the parts
+        run: |
+          for first in new/builds/*.part-aa; do
+            [ -e "$first" ] || continue
+            f=${first%.part-aa}; cat "$f".part-* > "$f"; rm "$f".part-*
+          done
       - name: Check the files and correct the sizes
         run: python3 site/.github/sizes.py site/index.html new/builds
       - name: Replace the downloads
