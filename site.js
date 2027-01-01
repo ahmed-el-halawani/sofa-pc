@@ -145,6 +145,6 @@ addEventListener("scroll", light, { passive: true }); light();
 
 // Mark the files for this device.
 const ua = navigator.userAgent;
-const os = /Android/.test(ua) ? "android" : /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "";
+const os = /Android/.test(ua) ? "android" : /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : /Linux/.test(ua) ? "linux" : "";
 document.querySelectorAll(`.files [data-os="${os}"]`).forEach((n) => n.classList.add("mine"));
 document.querySelectorAll(`details[data-os="${os}"]`).forEach((n) => { n.open = true; });
